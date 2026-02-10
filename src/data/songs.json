@@ -1,0 +1,12 @@
+[
+  {
+    "id": 1,
+    "title": "Песня 1",
+    "artist": "Исполнитель",
+    "audioSrc": "/assets/audio/song1.mp3",
+    "lyrics": [
+      { "text": "Первая строка песни", "startTime": 0, "endTime": 4.5 },
+      { "text": "Вторая строка песни", "startTime": 4.5, "endTime": 9.0 }
+    ]
+  }
+]

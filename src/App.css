@@ -36,3 +36,23 @@
     transform: rotate(360deg);
   }
 }
+
+.lyrics p {
+  margin: 10px 0;
+  font-size: 1.5rem;
+  color: #666;
+}
+
+.lyrics p.active {
+  color: #ff0000; /* Красный для текущей строки */
+  font-weight: bold;
+}
+
+.song-list button {
+  display: block;
+  margin: 5px 0;
+  padding: 10px;
+  background: #eee;
+  border: none;
+  cursor: pointer;
+}
