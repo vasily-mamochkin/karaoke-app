@@ -31,9 +31,13 @@ import './App.css';
 function App() {
   return (
     <div className="App">
+      {/* Отображаем плеер */}
       <KaraokePlayer />
     </div>
   );
 }
 
 export default App;
+// Назначение:
+// •	Подключает стили (App.css).
+// •	Рендерит компонент KaraokePlayer.
