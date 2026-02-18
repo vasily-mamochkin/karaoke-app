@@ -1,76 +1,111 @@
-import React, { useState, useRef } from 'react';
-// Импортируем компонент отображения текста
+import React, { useState, useRef, useEffect } from 'react';
 import LyricsDisplay from './LyricsDisplay';
-// Импортируем список песен из JSON
 import songs from '../data/songs.json';
 
+
 const KaraokePlayer = () => {
-  // Состояние: текущая песня (по умолчанию — первая из списка)
+  // Состояние: текущая выбранная песня (по умолчанию — первая из списка)
   const [currentSong, setCurrentSong] = useState(songs[0]);
-  // Состояние: текущее время воспроизведения (в секундах)
+
+  
+  // Состояние: текущее время воспроизведения в секундах
   const [currentTime, setCurrentTime] = useState(0);
-  // Реф для аудиоэлемента (чтобы управлять плеером программно). useRef — это хук в React, позволяющий:
-// сохранять ссылки на DOM‑элементы;
-// хранить произвольные значения между рендерами компонента без вызова повторного рендеринга при их изменении.
+  
+  // Состояние: флаг загрузки аудио (для отображения спиннера)
+  const [isLoading, setIsLoading] = useState(false);
+  
+  // Реф для доступа к DOM-элементу <audio>
   const audioRef = useRef(null);
 
-  // Обработчик обновления времени при проигрывании
-  const handleTimeUpdate = () => {
-    // Сохраняем текущее время аудио в состояние
-    setCurrentTime(audioRef.current.currentTime);
+
+  useEffect(() => {
+  // Сохраняем текущее значение ref в локальную переменную
+  const audioElement = audioRef.current;
+
+  return () => {
+    // Используем сохранённое значение, а не audioRef.current
+    audioElement?.removeEventListener('canplaythrough', null);
+    audioElement?.removeEventListener('error', null);
+  };
+}, [currentSong]);
+
+
+
+  // Обработчик выбора новой песни
+  const selectSong = (song) => {
+    // 1. Обновляем состояние: текущая песня
+    setCurrentSong(song);
+    
+    // 2. Устанавливаем флаг загрузки
+    setIsLoading(true);
+    
+    // 3. Останавливаем текущее воспроизведение
+    audioRef.current.pause();
+    
+    // 4. Меняем источник аудио на новый
+    audioRef.current.src = song.audioSrc;
+    
+    // 5. Добавляем слушатель: готово к воспроизведению
+    audioRef.current.addEventListener('canplaythrough', () => {
+      setIsLoading(false); // Снимаем флаг загрузки
+      audioRef.current.play(); // Запускаем воспроизведение
+    }, { once: true }); // Слушатель сработает один раз
+    
+    // 6. Добавляем слушатель: ошибка загрузки
+    audioRef.current.addEventListener('error', () => {
+      setIsLoading(false); // Снимаем флаг загрузки
+      console.error('Ошибка загрузки аудио:', song.audioSrc);
+      alert('Не удалось загрузить аудио. Проверьте путь к файлу.');
+    }, { once: true });
+    
+    // 7. Запускаем загрузку нового источника
+    audioRef.current.load();
   };
 
-  // Функция выбора новой песни
-  const selectSong = (song) => {
-    // Обновляем текущую песню
-    setCurrentSong(song);
-    // Останавливаем текущее аудио
-    audioRef.current.pause();
-    // Перезагружаем аудио (чтобы сменить источник)
-    audioRef.current.load();
-    // Запускаем воспроизведение
-    audioRef.current.play();
+  // Обработчик обновления времени при воспроизведении
+  const handleTimeUpdate = () => {
+    setCurrentTime(audioRef.current.currentTime);
   };
 
   return (
     <div className="karaoke-player">
       <h1>Караоке</h1>
 
-      {/* Аудиоплеер */}
+      {/* Аудиоплеер: связываем реф, задаём источник и обработчики */}
       <audio
-        ref={audioRef}// Связываем реф с аудиоэлементом
-        src={currentSong.audioSrc}// Источник аудио — из текущей песни
-        onTimeUpdate={handleTimeUpdate}// Вызываем при изменении времени
-        controls// Отображаем стандартные элементы управления
+        ref={audioRef}
+        src={currentSong.audioSrc}
+        onTimeUpdate={handleTimeUpdate}
+        controls
       />
 
-      {/* Список кнопок для выбора песен  */}
+      {/* Индикатор загрузки (появляется во время загрузки аудио) */}
+      {isLoading && (
+        <div className="loader">
+          Загружается...
+        </div>
+      )}
+
+      {/* Список кнопок для выбора песен */}
       <div className="song-list">
         {songs.map((song) => (
           <button
-           key={song.id}// Уникальный ключ для React
-            onClick={() => selectSong(song)}// При клике — выбираем песню
-            >
-              {/* // Текст кнопки: название и исполнитель */}
-            {song.title} — {song.artist} 
-           </button>
+            key={song.id} // Уникальный ключ для React
+            onClick={() => selectSong(song)} // При клике — выбираем песню
+            disabled={isLoading} // Блокируем кнопки во время загрузки
+          >
+            {song.title} — {song.artist}
+          </button>
         ))}
       </div>
 
-      {/* Компонент отображения текста  */}
+      {/* Компонент отображения текста: передаём текст и время */}
       <LyricsDisplay
-       lyrics={currentSong.lyrics} // Передаем текст текущей песни
-       currentTime={currentTime}// Передаем текущее время
-     />
+        lyrics={currentSong.lyrics}
+        currentTime={currentTime}
+      />
     </div>
   );
 };
 
 export default KaraokePlayer;
-
-// Ключевые моменты:
-// •	useState управляет текущей песней и временем воспроизведения.
-// •	useRef даёт доступ к DOM элементу <audio> для управления воспроизведением.
-// •	При выборе песни: останавливаем, перезагружаем и запускаем аудио.
-// •	<LyricsDisplay> получает текст и время для подсветки строк.
-

@@ -1,3 +1,4 @@
+// 
 import React from 'react';
 
 const LyricsDisplay = ({ lyrics, currentTime }) => {
@@ -6,15 +7,14 @@ const LyricsDisplay = ({ lyrics, currentTime }) => {
       {/* Проходим по всем строкам текста */}
       {lyrics.map((line, index) => (
         <p
-          key={index}// Уникальный ключ
+          key={index}
           className={
-            // Если текущее время в интервале строки — добавляем класс 'active'
             currentTime >= line.startTime && currentTime < line.endTime
               ? 'active'
               : ''
           }
         >
-          {/* // Отображаем текст строки */}
+          {/* Отображаем текст строки */}
           {line.text}
         </p>
       ))}
@@ -23,7 +23,3 @@ const LyricsDisplay = ({ lyrics, currentTime }) => {
 };
 
 export default LyricsDisplay;
-// Как работает подсветка:
-// •	Для каждой строки проверяем: currentTime ≥ startTime и currentTime < endTime.
-// •	Если условие верно — строка получает класс active (красный цвет и жирный шрифт).
-

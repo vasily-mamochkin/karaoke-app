@@ -2,11 +2,53 @@
   {
     "id": 1,
     "title": "Песня 1",
-    "artist": "Исполнитель",
+    "artist": "Исполнитель 1",
     "audioSrc": "/assets/audio/song1.mp3",
     "lyrics": [
-      { "text": "Первая строка песни", "startTime": 0, "endTime": 4.5 },
-      { "text": "Вторая строка песни", "startTime": 4.5, "endTime": 9.0 }
+      { "text": "Первая строка", "startTime": 0.0, "endTime": 4.5 },
+      { "text": "Вторая строка", "startTime": 4.5, "endTime": 9.0 }
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Песня 2",
+    "artist": "В. Цой",
+    "audioSrc": "/assets/audio/Zvezda_Po_Imeni_Solnce_Minus.mp3",
+    "lyrics": [
+      { "text": "", "startTime": 0.0, "endTime": 15.0 },
+      { "text": "Белый снег, серый лёд", "startTime": 15.0, "endTime": 20.0 },
+      { "text": "на растрескавшейся земле.", "startTime": 20.0, "endTime": 24.0 },
+      { "text": "Одеялом лоскутным на ней,", "startTime": 24.0, "endTime": 28.0 },
+      { "text": "город в дорожной петле", "startTime": 28.0, "endTime": 32.0 },
+      { "text": "А над городом плывут облака,", "startTime": 32.0, "endTime": 36.0 },
+      { "text": "закрывая небесный свет.", "startTime": 36.0, "endTime": 40.0 },
+      { "text": "А над городом – желтый дым,", "startTime": 40.0, "endTime": 45.0 },
+      { "text": "городу две тысячи лет,", "startTime": 45.0, "endTime": 49.0 },
+      { "text": "Прожитых под светом звезды", "startTime": 49.0, "endTime": 52.0 },
+      { "text": "по имени Солнце.", "startTime": 52.0, "endTime": 55.0 },
+      { "text": "", "startTime": 55.0, "endTime": 60.0 },
+      { "text": "И две тысячи лет война", "startTime": 60.0, "endTime": 65.0 },
+      { "text": "-  война без особых причин.", "startTime": 65.0, "endTime": 69.0 },
+      { "text": "Война дело молодых,", "startTime": 69.0, "endTime": 73.0 },
+      { "text": "- лекарство против морщин.", "startTime": 73.0, "endTime": 77.0 },
+      { "text": "Красная красная кровь", "startTime": 77.0, "endTime": 81.0 },
+      { "text": "– через час уже просто земля,", "startTime": 81.0, "endTime": 85.0 },
+      { "text": "через два на ней цветы и трава,", "startTime": 85.0, "endTime": 89.0 },
+      { "text": "через три она снова жива,", "startTime": 89.0, "endTime": 93.0 },
+      { "text": "и согрета лучами звезды", "startTime": 93.0, "endTime": 97.0 },
+      { "text": "по имени Солнце.", "startTime": 97.0, "endTime": 99.0 },
+      { "text": "", "startTime": 99.0, "endTime": 122.0 },
+      { "text": "И мы знаем - так было всегда:", "startTime": 122.0, "endTime": 126.0 },
+      { "text": "что судьбою больше любим ", "startTime": 126.0, "endTime": 130.0 },
+      { "text": "кто живёт по законам другим", "startTime": 130.0, "endTime": 134.0 },
+      { "text": "и кому умирать молодым.", "startTime": 134.0, "endTime": 138.0 },
+      { "text": "Он не помнит слово «ДА» и слово «НЕТ»,", "startTime": 138.0, "endTime": 142.0 },
+      { "text": "он не знает ни чинов, ни имён,", "startTime": 142.0, "endTime": 146.0 },
+      { "text": "и способен дотянуться до звёзд,", "startTime": 146.0, "endTime": 150.0 },
+      { "text": "не считая, что это сон.", "startTime": 150.0, "endTime": 154.0 },
+      { "text": "И упасть, опалённым звездой", "startTime": 154.0, "endTime": 158.0 },
+      { "text": "по имени Солнце.", "startTime": 158.0, "endTime": 160.0 },
+      { "text": "", "startTime": 160.0, "endTime": 220.0 }
     ]
   }
 ]
